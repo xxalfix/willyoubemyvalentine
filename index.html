@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="src/style.css">
+    <title>Will you be my Valentine?</title>
+    <script>
+    function increasebuttonsize() {
+        const yesBtn = document.getElementById('button-yes');
+
+        // Get current computed styles
+        const style = window.getComputedStyle(yesBtn);
+
+        const currentWidth = parseInt(style.width);
+        const currentHeight = parseInt(style.height);
+        const currentFont = parseInt(style.fontSize);
+
+        // Increase all three
+        yesBtn.style.width = (currentWidth + 25) + 'px';
+        yesBtn.style.height = (currentHeight + 25) + 'px';
+        yesBtn.style.fontSize =
+         (currentFont + 10) + 'px';
+    }
+    function dodge() {
+        const noBtn = document.getElementById('button-no');
+        const container = document.getElementById('run-area');
+
+        // Ensure the button can move
+        noBtn.style.position = 'absolute';
+
+        // Get container boundaries
+        const rect = container.getBoundingClientRect();
+
+        // Calculate max X/Y inside the container
+        const maxX = rect.width - noBtn.offsetWidth;
+        const maxY = rect.height - noBtn.offsetHeight;
+
+        // Random position inside the container
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        // Apply position relative to the container
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    }
+    function celebrate() {
+        const msg = document.getElementById('celebration');
+        msg.style.display = 'block';
+
+        // Simple confetti effect
+        for (let i = 0; i < 50; i++) {
+            const confetti = document.createElement('div');
+            confetti.innerHTML = "🎉";
+            confetti.style.position = "fixed";
+            confetti.style.left = Math.random() * window.innerWidth + "px";
+            confetti.style.top = "-20px";
+            confetti.style.fontSize = "24px";
+            confetti.style.animation = "fall 2s linear forwards";
+            document.body.appendChild(confetti);
+
+            setTimeout(() => confetti.remove(), 2000);
+        }
+    }
+</script>
+
+</head>
+<body>
+    <div class="row">
+        <div class="column">
+            <img src="src/img/1.JPG">
+            <img src="src/img/2.JPG">
+            <img src="src/img/3.JPG">
+        </div>
+        <div class="column">
+            <img src="src/img/4.jpg">
+            <img src="src/img/5.JPG">
+            <img src="src/img/6.jpg">
+        </div>
+        <div class="column">
+            <img src="src/img/7.JPG">
+            <img src="src/img/8.jpg">
+            <img src="src/img/9.jpg">
+        </div>
+    </div>
+    <br style="height: 15%;">
+    <h1 style="text-align: center;">Will you be my Valentine?...</h1>
+    <div id="run-area" class="btncontainer">
+        <button id="button-yes" type="button" onclick="celebrate()">YES</button>
+        <button id="button-no" onclick="increasebuttonsize(); dodge();" type="button">no</button>
+    </div>
+    <div id="celebration" style=" display:none; text-align:center; font-size:40px; margin-top:20px; color:#ff4d6d; font-weight:bold; "> YAYY! ❤️🎉
+</body>
+</html>
